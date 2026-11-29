@@ -13,7 +13,8 @@
     "build:client": "vite build",
     "preview": "vite preview",
     "test:signup": "node scripts/test-signup.js",
-    "serve": "vite preview --port 4173"
+    "serve": "vite preview --port 4173",
+    "build:preview": "vite build && vite build --ssr src/entry-server.jsx --outDir dist/server && node prerender.js && node scripts/check-secrets.js"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
