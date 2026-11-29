@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import Cover from '../components/Cover.jsx'
 import { books } from '../data/content.js'
 import { staticSeo } from '../data/seo.js'
@@ -24,6 +25,10 @@ export default function Books() {
           Picture books and cultural stories, read aloud in the subscriber library. First spread of each is free.
         </p>
       </div>
+
+      <Link className="book-buy-link" to="/books/under-the-baobab">
+        Download Under the Baobab for free &rarr;
+      </Link>
 
       <div className="books-grid">
         {books.map((b, i) => (
