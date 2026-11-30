@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import Cover from '../components/Cover.jsx'
 import { books } from '../data/content.js'
 import { staticSeo } from '../data/seo.js'
@@ -24,6 +25,26 @@ export default function Books() {
           Picture books and cultural stories, read aloud in the subscriber library. First spread of each is free.
         </p>
       </div>
+
+       <Link
+  to="/books/under-the-baobab"
+  style={{
+    display: 'inline-block',
+    background: '#927443',
+    color: '#FFFFFF',
+    padding: '18px 28px',
+    fontSize: '15px',
+    fontWeight: 600,
+    letterSpacing: '1px',
+    textDecoration: 'none',
+    borderRadius: '4px',
+    marginBottom: '32px',
+    border: '1px solid #EAC76D',
+    boxShadow: '0 0 10px #EAC76D, 0 0 22px rgba(234,184,75,0.55)'
+  }}
+>
+  DOWNLOAD UNDER THE BAOBAB FOR FREE →
+</Link>
 
       <div className="books-grid">
         {books.map((b, i) => (

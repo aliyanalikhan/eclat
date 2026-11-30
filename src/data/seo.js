@@ -22,6 +22,11 @@ export const staticSeo = {
       'Books and cultural stories by Ebuka Osuorah, read aloud in the subscriber library. The first spread of each is free.',
     og: DEFAULT_OG,
   },
+  '/books/under-the-baobab': {
+    title: 'Under the Baobab — Éclat',
+    description: 'Download 54 stories and 162 proverbs from across Africa, a free gift from ÉCLAT Magazine and LaDidiér.',
+    og: '/downloads/under-the-baobab-cover.jpg',
+  },
   '/writings': {
     title: 'Writings — Éclat',
     description: 'Essays, reportage and two collections from the Éclat archive, oldest to newest.',

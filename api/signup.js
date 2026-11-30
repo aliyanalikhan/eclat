@@ -2,6 +2,8 @@
  * POST /api/signup — public email-list form. JSON only: a cross-site HTML form
  * cannot send application/json without a CORS preflight, which is never granted.
  */
+import { get } from '@vercel/blob'
+
 import { sql } from '../lib/db.js'
 import { detectCountry, normalizeEmail, signup } from '../lib/signup.js'
 
@@ -30,6 +32,23 @@ export default {
     } catch (err) {
       console.error(`signup: could not save: ${err.message}`)
       return reply(500, { error: 'Sorry, we couldn’t sign you up. Please try again.' })
+    }
+    if (body.gift === 'under-the-baobab') {
+      try {
+       const blob = await get('Under-the-Baobab.pdf', { access: 'private' })
+if (!blob || blob.statusCode !== 200) throw new Error('PDF unavailable')
+const pdf = blob.stream
+        return new Response(pdf, {
+          headers: {
+            'Content-Type': 'application/pdf',
+            'Content-Disposition': 'attachment; filename="Under-the-Baobab.pdf"',
+            'Cache-Control': 'private, no-store',
+          },
+        })
+      } catch (err) {
+        console.error('signup: gift PDF unavailable:', err.message)
+        return reply(500, { error: 'Your email is on the list, but the PDF could not be loaded. Please try again.' })
+      }
     }
     // Same answer for new and existing addresses, so the list cannot be probed.
     return reply(200, { ok: true })

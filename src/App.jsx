@@ -8,6 +8,7 @@ import Home from './routes/Home.jsx'
 import Archive from './routes/Archive.jsx'
 import Edition from './routes/Edition.jsx'
 import Books from './routes/Books.jsx'
+import Baobab from './routes/Baobab.jsx'
 import Writings from './routes/Writings.jsx'
 import Writing from './routes/Writing.jsx'
 import Videos from './routes/Videos.jsx'
@@ -70,6 +71,7 @@ export default function App() {
         <Route path="/archive" element={<Archive />} />
         <Route path="/editions/:no" element={<Edition />} />
         <Route path="/books" element={<Books />} />
+        <Route path="/books/under-the-baobab" element={<Baobab />} />
         <Route path="/writings" element={<Writings />} />
         <Route path="/writings/:slug" element={<Writing />} />
         <Route path="/videos" element={<Videos />} />
