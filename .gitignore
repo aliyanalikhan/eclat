@@ -17,3 +17,4 @@ hero-open.png
 .env*
 !.env.example
 .agents/
+/lib/gifts/under-the-baobab.pdf

@@ -338,7 +338,7 @@ export default function Home() {
             <p className="body-copy">{newest.excerpt[1]}</p>
             <div className="btn-row">
               <Link to={`/editions/${newest.no}`} className="btn">
-                See inside this edition
+              Explore this issue &amp; order in print
               </Link>
               <Link to="/subscribe" className="btn btn--ghost">
                 {onlinePriceLabel ? `Subscribe — ${onlinePriceLabel}/mo` : 'Subscribe'}

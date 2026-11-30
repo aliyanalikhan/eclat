@@ -13,17 +13,19 @@
     "build:client": "vite build",
     "preview": "vite preview",
     "test:signup": "node scripts/test-signup.js",
-    "serve": "vite preview --port 4173"
+    "serve": "vite preview --port 4173",
+    "build:preview": "vite build && vite build --ssr src/entry-server.jsx --outDir dist/server && node prerender.js && node scripts/check-secrets.js"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
+    "@vercel/blob": "^2.9.0",
     "@vercel/functions": "^3.9.5",
     "@vercel/postgres": "0.10.0",
     "cookie": "^2.0.1",
     "jose": "^6.2.12",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "react-router-dom": "6.28.0",
+    "react-router-dom": "6.30.6",
     "stripe": "^22.6.1"
   },
   "devDependencies": {
@@ -32,5 +34,8 @@
   },
   "browserslist": [
     "defaults and supports es6-module"
-  ]
+  ],
+  "overrides": {
+    "zod": "4.6.7"
+  }
 }
